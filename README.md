@@ -140,3 +140,16 @@ Small bugs, kept out of the migration on purpose so the diff stayed one thing:
   bottom edge only.
 - Diagonal movement is impossible, and holding two keys gives whichever the system checks
   last: D beats S beats A beats W.
+
+## Choosing tests
+
+Run `make ci-plan` to see the changed files, the previous green commit
+and the Go packages that use them. Use `make test PKG=.` with a package
+path for a local run. `make check` selects on the working tree. `make ci`
+checks a fresh archive and records a new base only after every gate passes.
+Both keep the race detector, shuffling and the other build checks.
+
+Use `make ci-full` for production. A new checkout, changed build settings,
+sensitive paths and unmapped changes also run the full suite. Keep
+[the selector](scripts/testscope.go) in sync with the
+[engineering baseline](https://github.com/andygeiss/baseline/blob/v6.1.0/operations/ci.md#selecting-tests).
